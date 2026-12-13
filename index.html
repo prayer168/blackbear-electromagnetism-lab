@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電磁作用｜黑熊老師的自然實驗室</title>
+<meta name="description" content="六年級自然單元四，操作指北針、電磁鐵和回收場起重機，輸入實測數據畫長條圖。">
+<meta property="og:title" content="電磁作用｜黑熊老師的自然實驗室"><meta property="og:image" content="https://prayer168.github.io/blackbear-electromagnetism-lab/crane.png"><meta property="og:description" content="操作指北針和電磁鐵，完成回收場搬運挑戰。"><link rel="stylesheet" href="styles.css"><script defer src="script.js"></script></head>
+<body>
+<header><a href="#top" class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="30" cy="10" r="7"/><circle cx="20" cy="21" r="17"/><path stroke="white" stroke-width="4" fill="none" d="M10 21L20 28L30 21"/></svg>黑熊老師的自然實驗室</a><div><a href="worksheet.pdf" target="_blank">學習單</a><button class="dark" data-slide="1">▷ 課堂簡報</button></div></header>
+<main id="top">
+<section class="hero"><div>
+<strong>六年級自然　 /　 單元四</strong>
+<h1>電磁作用</h1>
+<p>吊盤怎麼吸起廢鐵，又讓它落下？<br>從一根小小的磁針，找出電流的祕密。</p>
+<a class="action" href="#lab">開始探究　↓</a> <button data-slide="1">看簡報</button>
+</div><img src="crane.png" alt="回收場電磁起重機的吊盤吸起一批廢鐵，情境插畫"></section>
+<nav id="lab" aria-label="選擇探究活動">
+<button aria-pressed="true"><b>01</b>指北針</button><button aria-pressed="false"><b>02</b>電磁鐵</button><button aria-pressed="false"><b>03</b>生活應用</button></nav>
+<article>
+<div class="heading"><h2>指北針為何能辨認方位？</h2><button data-slide="2">▷ 簡報 02</button></div>
+<div class="bench"><div class="stage">
+<svg viewBox="0 0 540 350" role="img" aria-label="俯視指北針，紅色為磁針 N 端">
+<g transform="translate(270 175)"><circle r="154" fill="#edb764"/><circle r="146" fill="#fff6df" stroke="#183948" stroke-width="5"/>
+<g id="dial"><g id="ticks"></g><g font-size="23" font-weight="bold" text-anchor="middle" fill="#143746"><text y="-98">N</text><text y="115">S</text><text x="-106" y="8">W</text><text x="106" y="8">E</text></g></g>
+<g id="needle"><path d="M0 -94L18 0H-18Z" fill="#eb512e"/><path d="M0 94L18 0H-18Z" fill="#187e83"/><circle r="12" fill="#efb353" stroke="#163b49" stroke-width="4"/></g>
+<g id="wire" opacity="0.42"><path stroke="#a95a2c" stroke-width="11" d="M0 -175V175"/><path stroke="#ffba72" stroke-width="4" d="M-2 -175V175"/><text id="flow" x="181" y="10" font-size="56" fill="#ffbc54"></text></g></g></svg>
+</div><div class="control"><strong>觀察示意　／　紅色為 N 端</strong>
+<p>轉動外殼，看看紅色磁針會不會跟著轉。</p>
+<label>外殼角度　<output id="angle">0°</output><input type="range" min="-180" max="180" value="0" id="turn"></label>
+<p>直導線固定在磁針正上方。畫面上方為北，黃箭頭表示電流方向。</p>
+<div id="power1"></div><p class="feedback" id="result1" aria-live="polite"></p></div></div>
+<p>地球有磁場，能自由轉動的磁針會大致指向南北。試著先斷電，再反接通電，比較兩次偏轉的方向。圖中的偏轉角度僅供示意。</p>
+<button class="dark next">下一站　電磁鐵 →</button>
+</article>
+<article hidden>
+<div class="heading"><h2>電磁鐵是什麼？</h2><button data-slide="6">▷ 簡報 06</button></div>
+<div class="bench"><div class="stage">
+<svg viewBox="0 0 540 330" role="img" aria-label="線圈包住鐵芯，左側指北針對準 A 端，右側為鋼製迴紋針">
+<rect x="167" y="126" width="287" height="64" rx="8" fill="#b8d4d8"/><path d="M168 175H454" stroke="#73959c" stroke-width="19"/>
+<g id="coil" stroke="#ed8a45" stroke-width="13" fill="none"></g>
+<g fill="white" font-size="21" text-anchor="middle"><text x="184" y="104">A 端</text><text x="438" y="104">B 端</text><text x="312" y="58">預繞線圈</text></g>
+<g font-weight="bold" fill="#122f3b" font-size="24"><text id="pole" x="178" y="165"></text><text id="poleB" x="426" y="165"></text></g>
+<g transform="translate(85 158)"><circle r="59" fill="#fff7da" stroke="#eab365" stroke-width="5"/><g id="small"><path fill="#e64924" d="M0 -51L11 0H-11Z"/><path fill="#197579" d="M0 51L11 0H-11Z"/><circle r="7" fill="#163846"/></g></g>
+<g id="clips" fill="none" stroke="#fff5db" stroke-width="4"><path d="M425 285v-37a9 9 0 0 1 18 0v40a14 14 0 0 1-28 0v-36"/><path d="M468 285v-37a9 9 0 0 1 18 0v40a14 14 0 0 1-28 0v-36"/></g></svg></div>
+<div class="control"><strong>吸放與換極示意</strong><p>線圈通電產生磁場，讓鐵芯帶有磁性。固定指北針，觀察哪一端朝向鐵芯 A 端。</p>
+<div id="power2"></div><p class="feedback" id="result2" aria-live="polite"></p><small>紅色代表磁針 N 端。圖只示意吸放，不預測吸起的枚數。</small></div></div>
+<div class="heading"><h3>圈數與吸附表現</h3><button data-slide="10">▷ 簡報 10</button></div>
+<p>保持鐵芯、線材規格、線圈位置與電源設定相同。每次重排同樣的迴紋針，用相同方式提起，只數提離後仍附著的枚數。</p>
+<form id="records" onsubmit="return false">
+<label>本組實測　每次備用 <input id="total" value="20" inputmode="numeric" maxlength="5"> 枚</label>
+<div class="data"><div><table><thead><tr><th>圈數</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>平均</th></tr></thead><tbody id="entries"></tbody></table>
+<small>單位為枚。沒吸起寫 0，未測留白。三次都填好才計算平均。</small><p id="status" role="status"></p></div>
+<div class="chart">平均吸附的迴紋針數（枚）<div id="bars"></div>圈數（圈）</div></div>
+<label>主張、證據與推理<textarea placeholder="哪種圈數平均吸得較多？引用兩筆數據說明，也可以說明為何還不能判斷。"></textarea></label>
+<button type="button" onclick="window.print()">列印紀錄</button> <button type="reset">清空實測</button>
+</form><button class="dark next">下一站　生活應用 →</button>
+</article>
+<article hidden>
+<div class="heading"><h2>電磁作用對生活有什麼影響？</h2><button data-slide="13">▷ 簡報 13</button></div>
+<div class="bench"><div class="stage">
+<svg viewBox="0 0 540 330" role="img" aria-label="回收場吊盤從左側廢鐵區搬到右側回收區">
+<path d="M30 30H510" stroke="#9ebabc" stroke-width="14"/>
+<g id="lift"><path d="M130 30V105L78 146H182L130 105" fill="none" stroke="#eee6cb" stroke-width="6"/><rect x="54" y="141" width="152" height="36" rx="9" fill="#f88e39"/><rect x="62" y="170" width="136" height="9" fill="#a94922"/></g>
+<g id="steel" fill="#afc9cf" stroke="#264650" stroke-width="3"><rect x="69" y="218" width="120" height="23"/><rect x="82" y="241" width="120" height="23"/></g>
+<path d="M38 264H222M318 264H502" stroke="#eab562" stroke-width="8"/>
+<g fill="white" font-size="22" text-anchor="middle"><text x="130" y="307">廢鐵區</text><text x="410" y="307">回收區</text></g></svg></div>
+<div class="control"><strong>回收場搬運挑戰</strong><p>把兩根鐵條搬到右邊，再讓它們落在回收區。</p><button id="switch">通電</button> <button id="move">往右移</button> <button id="again">重試</button>
+<p id="tip" aria-live="polite" class="feedback">吊盤在左邊，現在是斷電狀態。</p></div></div>
+<h3>換個情境，還能怎麼用？</h3>
+<details><summary>電鈴為什麼能敲響？</summary>在有電磁鐵的電鈴裡，線圈通電吸引鐵片，連著鐵片的小槌就能敲到鈴。</details>
+<details><summary>喇叭如何發出聲音？</summary>動圈式喇叭裡，線圈中的電流隨聲音訊號變化，在磁鐵的磁場中帶動振膜來回振動，推動空氣發聲。</details>
+<h3>離堂挑戰</h3><div id="quiz"></div><p id="score" role="status"></p><button id="retry">重新作答</button>
+</article>
+<aside>實物操作請使用老師預檢的低壓限流教具。短暫通電，換線前先斷電，發熱立即停用並告知老師。</aside>
+<footer>陳賢宗（黑熊老師）　六年級自然　<a href="lesson.pptx" download>下載 PowerPoint</a>　<a href="lesson.pdf">簡報 PDF</a>　<button id="reset">重新開始</button></footer>
+</main>
+<dialog id="viewer" aria-label="課堂簡報"><img id="screen" alt=""><div><button id="prev">← 上一頁</button><output id="page"></output><button id="next">下一頁 →</button><button id="close">關閉</button></div></dialog>
+</body></html>
