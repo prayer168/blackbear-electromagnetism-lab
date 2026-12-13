@@ -82,3 +82,4 @@ nav{margin-top:12px}nav b{display:block;margin:0 0 3px}nav button,nav button[ari
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:white;font-size:12pt}header,.hero,nav,button,footer,aside,article:nth-of-type(2) .bench,article:nth-of-type(2) .heading:first-child{display:none!important}main{width:100%}form{padding:0;border:0}.data{grid-template-columns:1fr}textarea{height:150px}.stage{print-color-adjust:exact}article{break-inside:avoid}}
 @page{margin:14mm}@media print{*:focus{outline:none}textarea::placeholder{color:transparent}}@media(max-width:365px){header .brand{max-width:140px;line-height:1.3}.brand svg{flex-shrink:0}}
+@media print{body{font:11pt/1.4 "Microsoft JhengHei",sans-serif}.heading,.data{margin:8px 0}.data{gap:6px}#bars{height:135px;margin-top:24px;margin-bottom:26px}td,th{padding:2px}textarea{margin:5px 0;height:106px}p{margin:8px 0}article{break-inside:auto}}
