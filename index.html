@@ -3,59 +3,50 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>電磁作用｜黑熊老師的自然實驗室</title>
 <meta name="description" content="六年級自然單元四，操作指北針、電磁鐵和回收場起重機，輸入實測數據畫長條圖。">
-<meta property="og:title" content="電磁作用｜黑熊老師的自然實驗室"><meta property="og:image" content="https://prayer168.github.io/blackbear-electromagnetism-lab/crane.png"><meta property="og:description" content="操作指北針和電磁鐵，完成回收場搬運挑戰。"><link rel="stylesheet" href="styles.css"><script defer src="script.js"></script></head>
+<meta property="og:title" content="電磁作用｜黑熊老師的自然實驗室"><meta property="og:image" content="https://prayer168.github.io/blackbear-electromagnetism-lab/crane.png"><meta property="og:description" content="操作指北針和電磁鐵，完成回收場搬運挑戰。"><link rel="stylesheet" href="styles.css"><script defer src="instruments.js"></script><script defer src="script.js"></script></head>
 <body>
 <header><a href="#top" class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="30" cy="10" r="7"/><circle cx="20" cy="21" r="17"/><path stroke="white" stroke-width="4" fill="none" d="M10 21L20 28L30 21"/></svg>黑熊老師的自然實驗室</a><div><a href="worksheet.pdf" target="_blank">學習單</a><button class="dark" data-slide="1">▷ 課堂簡報</button></div></header>
 <main id="top">
 <section class="hero"><div>
-<strong>六年級自然　 /　 單元四</strong>
+<strong>六年級自然　 /　 單元四　 V2.0</strong>
 <h1>電磁作用</h1>
 <p>吊盤怎麼吸起廢鐵，又讓它落下？<br>從一根小小的磁針，找出電流的祕密。</p>
-<a class="action" href="#lab">開始探究　↓</a> <button data-slide="1">看簡報</button>
+<a class="action" href="#lab">認識指北針</a> <button id="enter">進入實驗室 →</button>
 </div><img src="crane.png" alt="回收場電磁起重機的吊盤吸起一批廢鐵，情境插畫"></section>
 <nav id="lab" aria-label="選擇探究活動">
 <button aria-pressed="true"><b>01</b>指北針</button><button aria-pressed="false"><b>02</b>電磁鐵</button><button aria-pressed="false"><b>03</b>生活應用</button></nav>
 <article>
 <div class="heading"><h2>指北針為何能辨認方位？</h2><button data-slide="2">▷ 簡報 02</button></div>
-<div class="bench"><div class="stage">
-<svg viewBox="0 0 540 350" role="img" aria-label="俯視指北針，紅色為磁針 N 端">
-<g transform="translate(270 175)"><circle r="154" fill="#edb764"/><circle r="146" fill="#fff6df" stroke="#183948" stroke-width="5"/>
-<g id="dial"><g id="ticks"></g><g font-size="23" font-weight="bold" text-anchor="middle" fill="#143746"><text y="-98">N</text><text y="115">S</text><text x="-106" y="8">W</text><text x="106" y="8">E</text></g></g>
-<g id="needle"><path d="M0 -94L18 0H-18Z" fill="#eb512e"/><path d="M0 94L18 0H-18Z" fill="#187e83"/><circle r="12" fill="#efb353" stroke="#163b49" stroke-width="4"/></g>
-<g id="wire" opacity="0.42"><path stroke="#a95a2c" stroke-width="11" d="M0 -175V175"/><path stroke="#ffba72" stroke-width="4" d="M-2 -175V175"/><text id="flow" x="181" y="10" font-size="56" fill="#ffbc54"></text></g></g></svg>
-</div><div class="control"><strong>觀察示意　／　紅色為 N 端</strong>
-<p>轉動外殼，看看紅色磁針會不會跟著轉。</p>
-<label>外殼角度　<output id="angle">0°</output><input type="range" min="-180" max="180" value="0" id="turn"></label>
-<p>直導線固定在磁針正上方。畫面上方為北，黃箭頭表示電流方向。</p>
-<div id="power1"></div><p class="feedback" id="result1" aria-live="polite"></p></div></div>
-<p>地球有磁場，能自由轉動的磁針會大致指向南北。試著先斷電，再反接通電，比較兩次偏轉的方向。圖中的偏轉角度僅供示意。</p>
-<button class="dark next">下一站　電磁鐵 →</button>
+<div class="work"><div><div id="earth"></div><button id="floatMag">換成漂浮磁鐵</button> <button id="disturb" hidden>撥動磁鐵</button><p id="floatInfo"></p></div><div id="geoCtrl"></div></div>
+<p>紅端是磁針的 N 極。指北針會沿著所在地的水平合磁場排列。遠離干擾時，紅端大致指向北方，和地圖上的正北可能有些差距。</p>
+<button class="dark" id="openLab">下一站　電磁鐵 →</button>
 </article>
 <article hidden>
-<div class="heading"><h2>電磁鐵是什麼？</h2><button data-slide="6">▷ 簡報 06</button></div>
-<div class="bench"><div class="stage">
-<svg viewBox="0 0 540 330" role="img" aria-label="線圈包住鐵芯，左側指北針對準 A 端，右側為鋼製迴紋針">
-<rect x="167" y="126" width="287" height="64" rx="8" fill="#b8d4d8"/><path d="M168 175H454" stroke="#73959c" stroke-width="19"/>
-<g id="coil" stroke="#ed8a45" stroke-width="13" fill="none"></g>
-<g fill="white" font-size="21" text-anchor="middle"><text x="184" y="104">A 端</text><text x="438" y="104">B 端</text><text x="312" y="58">預繞線圈</text></g>
-<g font-weight="bold" fill="#122f3b" font-size="24"><text id="pole" x="178" y="165"></text><text id="poleB" x="426" y="165"></text></g>
-<g transform="translate(85 158)"><circle r="59" fill="#fff7da" stroke="#eab365" stroke-width="5"/><g id="small"><path fill="#e64924" d="M0 -51L11 0H-11Z"/><path fill="#197579" d="M0 51L11 0H-11Z"/><circle r="7" fill="#163846"/></g></g>
-<g id="clips" fill="none" stroke="#fff5db" stroke-width="4"><path d="M425 285v-37a9 9 0 0 1 18 0v40a14 14 0 0 1-28 0v-36"/><path d="M468 285v-37a9 9 0 0 1 18 0v40a14 14 0 0 1-28 0v-36"/></g></svg></div>
-<div class="control"><strong>吸放與換極示意</strong><p>線圈通電產生磁場，讓鐵芯帶有磁性。固定指北針，觀察哪一端朝向鐵芯 A 端。</p>
-<div id="power2"></div><p class="feedback" id="result2" aria-live="polite"></p><small>紅色代表磁針 N 端。圖只示意吸放，不預測吸起的枚數。</small></div></div>
-<div class="heading"><h3>圈數與吸附表現</h3><button data-slide="10">▷ 簡報 10</button></div>
-<p>保持鐵芯、線材規格、線圈位置與電源設定相同。每次重排同樣的迴紋針，用相同方式提起，只數提離後仍附著的枚數。</p>
-<form id="records" onsubmit="return false">
-<label>本組實測　每次備用 <input id="total" value="20" inputmode="numeric" maxlength="5"> 枚</label>
-<div class="data"><div><table><thead><tr><th>圈數</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>平均</th></tr></thead><tbody id="entries"></tbody></table>
-<small>單位為枚。沒吸起寫 0，未測留白。三次都填好才計算平均。</small><p id="status" role="status"></p></div>
-<div class="chart">平均吸附的迴紋針數（枚）<div id="bars"></div>圈數（圈）</div></div>
-<label>主張、證據與推理<textarea placeholder="哪種圈數平均吸得較多？引用兩筆數據說明，也可以說明為何還不能判斷。"></textarea></label>
-<button type="button" onclick="window.print()">列印紀錄</button> <button type="reset">清空實測</button>
-</form><button class="dark next">下一站　生活應用 →</button>
+<div class="heading"><h2>電磁鐵是什麼？</h2><button id="lesson">▷ 對照簡報</button></div>
+<div id="experiments" role="group" aria-label="八項實驗"></div>
+<section id="studio">
+<div class="brief"><strong id="number"></strong><h3 id="question"></h3><p id="task"></p></div>
+<div class="work" id="work"><div><div id="scene"></div><div id="meter"></div><div id="legend"></div><div id="compare"></div></div>
+<div id="console"><div id="prediction"></div><div id="controls"></div><div id="feedback" role="status"></div></div></div>
+<div id="log"></div>
+<section id="notebook" hidden>
+<div id="options"></div><p id="instruction"></p>
+<div class="data"><div><label id="cap">每次備用 <input id="total" inputmode="numeric" maxlength="4" value="20"> 枚</label>
+<table><thead><tr><th id="variable"></th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>平均</th></tr></thead><tbody id="entries"></tbody></table>
+<small>各次與平均以枚為單位。未測留白，沒吸起寫 0。三次填完才算平均。</small><p id="status" role="status"></p></div>
+<div class="chart" id="graph"></div></div>
+<div id="reason"></div>
+<div class="tools"><button id="csv">匯出 CSV</button><button id="print">列印報告</button><button id="clear">清除此表</button></div>
+</section>
+<div class="between"><button id="back">← 上一步</button><button id="restart">重做本實驗</button><button class="dark" id="forward">下一步 →</button></div>
+</section>
+<details><summary>老師備課與操作說明</summary>
+<p>第一節先觀察磁鐵，再做實驗 1。第二節依序組裝、換芯、判極，分組比較電池或圈數。第三節用實驗 8 作圖、討論並完成生活挑戰。實驗 7 可自由延伸。</p>
+<p>數位動畫可持續觀察，實體教具只短暫通電。串並聯以模擬為主。實測請使用教師預檢的低壓限流設備，確認教具規格後再操作。每次接觸、排列、提離高度與計數方法保持相同。</p>
+<p>可用方向鍵操作滑桿、左右鍵切換簡報。資料只留在本頁記憶中，重新整理前請匯出。<a href="verification.html">查閱模型假設與來源</a></p></details>
 </article>
 <article hidden>
-<div class="heading"><h2>電磁作用對生活有什麼影響？</h2><button data-slide="13">▷ 簡報 13</button></div>
+<div class="heading"><h2>電磁作用對生活有什麼影響？</h2><button data-slide="17">▷ 簡報 17</button></div>
 <div class="bench"><div class="stage">
 <svg viewBox="0 0 540 330" role="img" aria-label="回收場吊盤從左側廢鐵區搬到右側回收區">
 <path d="M30 30H510" stroke="#9ebabc" stroke-width="14"/>
@@ -66,12 +57,14 @@
 <div class="control"><strong>回收場搬運挑戰</strong><p>把兩根鐵條搬到右邊，再讓它們落在回收區。</p><button id="switch">通電</button> <button id="move">往右移</button> <button id="again">重試</button>
 <p id="tip" aria-live="polite" class="feedback">吊盤在左邊，現在是斷電狀態。</p></div></div>
 <h3>換個情境，還能怎麼用？</h3>
+<details open><summary>玩具車的馬達如何連續轉動？</summary><p>以有刷直流馬達為例，通電線圈在磁場裡受力轉動。換向器每半圈改變線圈中的電流方向，讓轉子持續朝同一方向轉動。</p><button id="motor">接通馬達</button> <button id="flipMotor">反接電源</button><div id="wheel"></div><p id="motorInfo"></p></details>
+<details><summary>磁浮列車怎麼前進？</summary><p>以直線同步馬達為例，軌道線圈依序通電，產生向前移動的磁場。車上的磁鐵與它相互作用，帶動列車。懸浮和推進是兩個不同的任務。</p><button id="train">啟動列車</button> <button id="flipTrain">改變行進方向</button><div id="rail"></div><p id="trainInfo"></p></details>
 <details><summary>電鈴為什麼能敲響？</summary>在有電磁鐵的電鈴裡，線圈通電吸引鐵片，連著鐵片的小槌就能敲到鈴。</details>
 <details><summary>喇叭如何發出聲音？</summary>動圈式喇叭裡，線圈中的電流隨聲音訊號變化，在磁鐵的磁場中帶動振膜來回振動，推動空氣發聲。</details>
 <h3>離堂挑戰</h3><div id="quiz"></div><p id="score" role="status"></p><button id="retry">重新作答</button>
 </article>
 <aside>實物操作請使用老師預檢的低壓限流教具。短暫通電，換線前先斷電，發熱立即停用並告知老師。</aside>
-<footer>陳賢宗（黑熊老師）　六年級自然　<a href="lesson.pptx" download>下載 PowerPoint</a>　<a href="lesson.pdf">簡報 PDF</a>　<button id="reset">重新開始</button></footer>
+<footer><a href="verification.html">物理查核與模型說明</a>陳賢宗（黑熊老師）　六年級自然　<a href="lesson.pptx" download>下載 PowerPoint</a>　<a href="worksheet.docx" download>學習單 Word</a>　<a href="lesson.pdf">簡報 PDF</a>　<button id="reset">重新開始</button></footer>
 </main>
 <dialog id="viewer" aria-label="課堂簡報"><img id="screen" alt=""><div><button id="prev">← 上一頁</button><output id="page"></output><button id="next">下一頁 →</button><button id="close">關閉</button></div></dialog>
 </body></html>

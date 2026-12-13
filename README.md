@@ -1,13 +1,36 @@
-# 電磁作用｜黑熊老師的自然實驗室
+# 電磁作用互動實驗室 V2.0
 
-[開啟專題網站](https://prayer168.github.io/blackbear-electromagnetism-lab/)
+[開啟網站](https://prayer168.github.io/blackbear-electromagnetism-lab/)　[圖文與物理查核](https://prayer168.github.io/blackbear-electromagnetism-lab/verification.html)
 
-六年級自然單元四，課程設計為陳賢宗（黑熊老師）。三節各 40 分鐘。
+六上自然第四單元，原課程設計為陳賢宗（黑熊老師）。下載整個專案並解壓後，直接開啟 index.html 即可離線使用。外部參考文獻須連網。公開網站不收集學生答案，重新整理前請匯出資料。
 
-1. 指北針為何能辨認方位？轉動外殼，觀察通電導線旁的磁針，先斷電再反接。
-2. 電磁鐵是什麼？觀察吸放與同端換極，再輸入兩種圈數各三次的實測值。第 3 節看平均值圖表，提出主張、證據與推理。
-3. 電磁作用對生活有什麼影響？控制回收場吊盤並完成離堂挑戰。
+## 三節課，每節 40 分鐘
 
-各活動可開啟對應簡報。左右鍵換頁，Esc 關閉。可下載 [PowerPoint](lesson.pptx)、[簡報 PDF](lesson.pdf) 和 [學習單](worksheet.pdf)。
+1. 第 1 節先預測，再用磁鐵、磁針與漂浮磁鐵觀察地磁。實驗 1 依序改變直導線位置和電流方向。
+2. 第 2 節在實驗 2～4 組裝線圈、抽換棒材、用兩支指北針判極。實驗 5～6 分組探究電池組合或圈數。實驗 7 在 36 組設定中選定基準做公平測試。
+3. 第 3 節在實驗 8 分開整理實測和模擬，輸入三次數據、檢視圖表、寫出主張與證據並匯出 CSV。接著操作起重機、馬達、磁浮列車，完成六題離堂挑戰。
 
-下載完整倉庫並解壓後，直接開啟 index.html 即可離線使用。網站不會上傳實測紀錄。離開前請列印或另存 PDF。教師課前須試做，僅使用預檢低壓限流教具，短暫通電，換線先斷電，發熱停用。封面為 AI 情境插畫，動畫為示意。
+各實驗按「對照簡報」跳轉，左右鍵換頁，Esc 關閉。可下載 [簡報](lesson.pptx)、[投影 PDF](lesson.pdf)、[學習單](worksheet.pdf) 和 [Word 版](worksheet.docx)。
+
+## 教師提醒
+
+組裝、通電、串並聯採虛擬示意。實作前由教師預檢並試做低壓限流教具。換線先斷電、短暫通電、發熱立即停用。吸附枚數採未校準的示例規則。課本第 107～119 頁採 30、90 圈比較，本課增列 60 圈。網站使用自行繪製的 SVG 和 AI 情境封面，未內嵌出版社 PDF。
+
+## 重跑查核
+
+需要 Python 3.10 以上、Playwright 與 Chrome。於專案根目錄執行下列命令。
+
+```powershell
+node --check script.js
+node --check instruments.js
+python check_physics.py
+python check_physics.py "https://prayer168.github.io/blackbear-electromagnetism-lab/"
+```
+
+check_physics.py 會在瀏覽器檢查 144 組通斷電、方向、材料、圈數及電源狀態，再依動畫時間抽樣。另附 Verify Content 3.0 用的 physics-audit.json。在已安裝該技能和 Playwright Chromium 的電腦上，以下命令會將 30 項驗證及截圖寫到新的資料夾。
+
+```powershell
+python "$HOME/.codex/skills/verify-content/scripts/audit.py" physics-audit.json ../em-verify --target index.html
+```
+
+數值比對驗證程式是否遵守模型，不能代替實物測量。詳見 [模型假設、查核結果與文獻](verification.html)。

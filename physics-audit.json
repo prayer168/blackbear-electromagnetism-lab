@@ -1,0 +1,450 @@
+{
+  "title": "六上電磁作用 V2.0 | 投影方向與圖形查核",
+  "entry": "index.html",
+  "scope": "#work",
+  "selectors": {
+    "needle": "#scene .pointer",
+    "turn": "#scene .turn",
+    "clip": "#scene .paperclip"
+  },
+  "globals": {
+    "model": "model",
+    "scene": "coilScene"
+  },
+  "steps": [
+    {
+      "click": "#enter"
+    },
+    {
+      "shot": "off",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "upper",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=below][data-v=\"1\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "lower",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=dir][data-v=\"-1\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "both",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=below][data-v=\"0\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "reverse",
+      "wait": 875
+    },
+    {
+      "click": "[data-exp=\"4\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "#reveal"
+    },
+    {
+      "shot": "positive",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=dir][data-v=\"-1\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "#reveal"
+    },
+    {
+      "shot": "negative",
+      "wait": 875
+    },
+    {
+      "click": "[data-exp=\"6\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "single",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=n][data-v=\"60\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "sixty",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=n][data-v=\"90\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "ninety",
+      "wait": 875
+    },
+    {
+      "click": "[data-exp=\"3\"]"
+    },
+    {
+      "click": "[data-k=core][data-v=\"1\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "wood",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=core][data-v=\"2\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "aluminium",
+      "wait": 875
+    },
+    {
+      "click": "[data-exp=\"5\"]"
+    },
+    {
+      "click": "[data-k=pack][data-v=\"2\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "parallel",
+      "wait": 875
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "click": "[data-k=pack][data-v=\"1\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "series",
+      "wait": 875
+    }
+  ],
+  "probe": "()=>{const q=x=>[...document.querySelectorAll('#scene '+x)],ang=q('.pointer').map(e=>{const m=e.getCTM();return Math.atan2(m.b,m.a)*180/Math.PI}),clips=q('.paperclip');return {left:ang[0],right:ang[1],turns:q('.turn').length,poles:q('text').map(n=>n.textContent).filter(t=>t==='N'||t==='S').slice(0,2).join(''),visible:clips.filter(c=>c.getBoundingClientRect().width>0).length,attached:clips.filter(c=>c.transform.baseVal[0].matrix.f<261).length}}",
+  "checks": [
+    {
+      "id": "off-left",
+      "group": "model",
+      "level": "P1",
+      "label": "off left",
+      "read": "off.left",
+      "expect": 0,
+      "tol": 1e-05
+    },
+    {
+      "id": "upper-left",
+      "group": "model",
+      "level": "P1",
+      "label": "upper left",
+      "read": "upper.left",
+      "expect": 54.16234704572171,
+      "tol": 1e-05
+    },
+    {
+      "id": "lower-left",
+      "group": "model",
+      "level": "P1",
+      "label": "lower left",
+      "read": "lower.left",
+      "expect": -54.16234704572171,
+      "tol": 1e-05
+    },
+    {
+      "id": "both-left",
+      "group": "model",
+      "level": "P1",
+      "label": "both left",
+      "read": "both.left",
+      "expect": 54.16234704572171,
+      "tol": 1e-05
+    },
+    {
+      "id": "reverse-left",
+      "group": "model",
+      "level": "P1",
+      "label": "reverse left",
+      "read": "reverse.left",
+      "expect": -54.16234704572171,
+      "tol": 1e-05
+    },
+    {
+      "id": "positive-left",
+      "group": "model",
+      "level": "P1",
+      "label": "positive left",
+      "read": "positive.left",
+      "expect": 80.53767779197439,
+      "tol": 1e-05
+    },
+    {
+      "id": "positive-right",
+      "group": "model",
+      "level": "P1",
+      "label": "positive right",
+      "read": "positive.right",
+      "expect": 80.53767779197439,
+      "tol": 1e-05
+    },
+    {
+      "id": "positive-poles",
+      "group": "visual",
+      "level": "P1",
+      "label": "positive poles",
+      "read": "positive.poles",
+      "expect": "SN",
+      "tol": 0
+    },
+    {
+      "id": "positive-turns",
+      "group": "visual",
+      "level": "P1",
+      "label": "positive turns",
+      "read": "positive.turns",
+      "expect": 30,
+      "tol": 0
+    },
+    {
+      "id": "negative-left",
+      "group": "model",
+      "level": "P1",
+      "label": "negative left",
+      "read": "negative.left",
+      "expect": -80.53767779197439,
+      "tol": 1e-05
+    },
+    {
+      "id": "negative-right",
+      "group": "model",
+      "level": "P1",
+      "label": "negative right",
+      "read": "negative.right",
+      "expect": -80.53767779197439,
+      "tol": 1e-05
+    },
+    {
+      "id": "negative-poles",
+      "group": "visual",
+      "level": "P1",
+      "label": "negative poles",
+      "read": "negative.poles",
+      "expect": "NS",
+      "tol": 0
+    },
+    {
+      "id": "single-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "single visible",
+      "read": "single.visible",
+      "expect": 18,
+      "tol": 0
+    },
+    {
+      "id": "single-turns",
+      "group": "visual",
+      "level": "P1",
+      "label": "single turns",
+      "read": "single.turns",
+      "expect": 30,
+      "tol": 0
+    },
+    {
+      "id": "single-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "single attached",
+      "read": "single.attached",
+      "expect": 6,
+      "tol": 0
+    },
+    {
+      "id": "sixty-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "sixty visible",
+      "read": "sixty.visible",
+      "expect": 18,
+      "tol": 0
+    },
+    {
+      "id": "sixty-turns",
+      "group": "visual",
+      "level": "P1",
+      "label": "sixty turns",
+      "read": "sixty.turns",
+      "expect": 60,
+      "tol": 0
+    },
+    {
+      "id": "sixty-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "sixty attached",
+      "read": "sixty.attached",
+      "expect": 10,
+      "tol": 0
+    },
+    {
+      "id": "ninety-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "ninety visible",
+      "read": "ninety.visible",
+      "expect": 18,
+      "tol": 0
+    },
+    {
+      "id": "ninety-turns",
+      "group": "visual",
+      "level": "P1",
+      "label": "ninety turns",
+      "read": "ninety.turns",
+      "expect": 90,
+      "tol": 0
+    },
+    {
+      "id": "ninety-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "ninety attached",
+      "read": "ninety.attached",
+      "expect": 12,
+      "tol": 0
+    },
+    {
+      "id": "wood-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "wood attached",
+      "read": "wood.attached",
+      "expect": 0,
+      "tol": 0
+    },
+    {
+      "id": "wood-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "wood visible",
+      "read": "wood.visible",
+      "expect": 18,
+      "tol": 0
+    },
+    {
+      "id": "aluminium-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "aluminium attached",
+      "read": "aluminium.attached",
+      "expect": 0,
+      "tol": 0
+    },
+    {
+      "id": "aluminium-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "aluminium visible",
+      "read": "aluminium.visible",
+      "expect": 18,
+      "tol": 0
+    },
+    {
+      "id": "parallel-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "parallel attached",
+      "read": "parallel.attached",
+      "expect": 6,
+      "tol": 0
+    },
+    {
+      "id": "parallel-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "parallel visible",
+      "read": "parallel.visible",
+      "expect": 18,
+      "tol": 0
+    },
+    {
+      "id": "series-attached",
+      "group": "model",
+      "level": "P1",
+      "label": "series attached",
+      "read": "series.attached",
+      "expect": 10,
+      "tol": 0
+    },
+    {
+      "id": "series-visible",
+      "group": "visual",
+      "level": "P1",
+      "label": "series visible",
+      "read": "series.visible",
+      "expect": 18,
+      "tol": 0
+    }
+  ]
+}
