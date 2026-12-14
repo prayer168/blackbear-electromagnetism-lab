@@ -71,7 +71,20 @@ with sync_playwright() as api:
     pick('plot',1)
     continue
    click('#power','on')
-   if e==4:click('#reveal','reveal')
+   if e==4:
+    def needles(sign):
+     readings=p.eval_on_selector_all('#scene .pointer', '''nodes=>nodes.map(n=>{
+      const r=n.getBoundingClientRect(),b=n.ownerSVGElement.getBoundingClientRect(),m=n.getCTM()
+      return [Math.atan2(m.b,m.a)*180/Math.PI,r.width>0&&r.left>b.left&&r.right<b.right&&r.top>b.top&&r.bottom<b.bottom]
+     })''')
+     assert len(readings)==2 and all(visible and abs(angle-sign*80.537678)<.001 for angle,visible in readings),readings
+    needles(1)
+    click('[data-k=zoom]','zoom');needles(1)
+    click('#reveal','reveal');needles(1)
+    click('#power','disconnect');needles(0)
+    pick('dir',-1)
+    click('#power','reverse');needles(-1)
+    click('[data-k=zoom]','full');needles(-1)
    if e==6:click('[data-k=compare]','compare');p.locator('#compare').screenshot(path=root/f'{w}-6-trio.png')
    if e==7:click('[data-k=zoom]','zoom');click('[data-k=zoom]','full')
    click('#power','off')

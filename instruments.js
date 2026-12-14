@@ -139,7 +139,13 @@ function coilScene(s){
  }
  if(connected)out+=group(211,238,circle(7,'url(#brass)',ink,2))+group(652,238,circle(7,'url(#brass)',ink,2))
  out+=txt(176,31,'甲',ink)+txt(624,31,'乙',ink)
- if(s.needles&&!s.zoom)out+=compass(81,160,65,m.angle,0,'a')+compass(719,160,65,m.angle,0,'b')
+ // Inset dials mirror the axial probes. They are readouts, not new probe positions.
+ const inset=s.zoom&&s.needles
+ if(inset){
+  out+=box(158,271,484,138,18,'#fffdf3','stroke="#b0c9bf" stroke-width="1.5"')+
+   compass(230,340,58,m.angle,0,'a')+compass(570,340,58,m.angle,0,'b')+
+   txt(400,316,'兩端磁針讀數',teal,21)+txt(400,349,'← 甲端　　乙端 →',ink,19)+txt(400,380,'上方為磁北',ink,17)
+ }else if(s.needles)out+=compass(81,160,65,m.angle,0,'a')+compass(719,160,65,m.angle,0,'b')
  if(s.clips&&connected){
  if(!s.zoom)out+=group(0,0,box(573,266,72,102,9,'#23455024')+box(571,264,72,100,9,'#deebe5','stroke="#95b3a6" stroke-width="2"')+box(575,268,64,92,6,'#b4cdc9','stroke="white"'),'class="tray"')
  out+=repeat(18,i=>{
@@ -150,5 +156,5 @@ function coilScene(s){
  }
  if(!connected)out+=txt(400,379,['兩色膠帶標出甲、乙兩端','同方向纏繞，兩端保留導線','磨除兩端絕緣漆，露出銅線','插入等長的棒材'][step],teal,23)
  if(s.exp===2&&s.step===2)out+=[211,652].map(x=>group(x,229,box(-32,-15,64,30,5,'#b8834c')+repeat(5,i=>pathD('M'+(-21+i*10)+' -10l-6 20','#745231',2)), 'class="sand"')).join('')
- return board('電磁鐵裝置，甲端在左，乙端在右。'+cores[s.core]+s.n+'圈',out,480,s.zoom?'148 0 514 273':'')
+ return board('電磁鐵裝置，甲端在左，乙端在右。'+cores[s.core]+s.n+'圈',out,480,inset?'148 0 514 420':s.zoom?'148 0 514 273':'')
 }

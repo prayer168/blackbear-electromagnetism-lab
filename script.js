@@ -35,7 +35,7 @@ $('again').onclick=()=>{right=on=load=false;crane()}
 function quiz(){
  $('quiz').replaceChildren();const answers=new Map()
  const qs=[['空心線圈通電，但沒有吸起迴紋針。代表什麼？','沒有磁場','有磁場，吸力可能不足',1,'通電線圈會產生磁場，吸起物體還需要足夠的力。'],['比較圈數時，哪種設計公平？','只改圈數','圈數、棒材一起改',0,'固定棒材、電源設定、繞線區長度與測法。'],['導線沿南北放置，保持電流方向不變，從磁針正上方換到正下方會怎樣？','偏轉換邊','偏轉不變',0,'磁針位於導線的另一側，導線磁場方向也反過來。'],['遠離磁鐵和電器，轉動指北針外殼並等磁針靜止，N 端大致朝哪裡？','外殼的 N 字','地磁指示的北方',1,'磁針受地球磁場影響，能自由轉動。'],['線圈繞向不變，反接後重新通電，哪個說法合理？','兩端磁極對調','一定放下鐵件',0,'電磁鐵換極，仍可吸住鐵件。'],['想控制吊盤放下鐵件，應該怎麼做？','多繞幾圈','斷電',1,'斷電使電磁鐵的磁性減弱。']]
- function score(){$('score').textContent='已答 '+answers.size+' / 3　答對 '+[...answers.values()].filter(Boolean).length+' 題'}
+ function score(){$('score').textContent='已答 '+answers.size+' / '+qs.length+'　答對 '+[...answers.values()].filter(Boolean).length+' 題'}
  qs.forEach(([q,a,b,key,msg],i)=>{
  const s=document.createElement('section');s.innerHTML='<b>'+(i+1)+'　'+q+'</b><br><button>'+a+'</button><button>'+b+'</button><div role="status"></div>'
  $('quiz').append(s)
@@ -193,7 +193,8 @@ function render(change=''){
  const diff=fields.filter(k=>s[k]!==s.baseline[k])
  note+=' 基準為'+config(s.baseline)+'，吸起 '+model(s.baseline).count+' 枚。'+(diff.length>1?'同時改了多個條件，無法分辨影響。':diff.length?'只改一項，可以比較。':'設定相同。')
  }
- legend=s.zoom?'局部放大　切回全圖可看電源和指北針。':'俯視圖，磁北朝上。紅色針尖為 N 極。'+(s.field&&s.on&&!(e===4&&!s.reveal)?'綠線表示磁場，內部由 S 至 N，外部由 N 至 S。':'')+(s.on&&!(e===4&&!s.reveal)?'黃箭頭表示電流，線圈上的箭頭標出近側方向。':'')
+ legend=s.zoom?'線圈放大圖。'+(s.needles?'下方同步顯示甲、乙兩端的磁針，紅端為 N 極。':'')+'切回全圖可看電源。':'俯視圖，磁北朝上。紅色針尖為 N 極。'
+ legend+=(s.field&&s.on&&!(e===4&&!s.reveal)?'綠線表示磁場，內部由 S 至 N，外部由 N 至 S。':'')+(s.on&&!(e===4&&!s.reveal)?'黃箭頭表示電流，線圈上的箭頭標出近側方向。':'')
  if(e>=5)legend+=' 30 圈接 1 顆電池時，電流相對值設為 1。'
  if(e!==4&&ready&&!s.zoom)legend+=' 托盤共備 18 枚，接觸後分組示意吸起數，非實際運動軌跡。'
  paint('scene',coilScene(s),change==='core'||change==='insert',change==='n'||change==='wind')

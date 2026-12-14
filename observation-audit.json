@@ -1,0 +1,194 @@
+{
+  "title": "雙針判極觀察任務與離堂挑戰",
+  "steps": [
+    {
+      "click": "#enter"
+    },
+    {
+      "click": "[data-exp=\"4\"]"
+    },
+    {
+      "click": "#power"
+    },
+    {
+      "shot": "normal"
+    },
+    {
+      "click": "[data-k=\"zoom\"]"
+    },
+    {
+      "shot": "zoom"
+    },
+    {
+      "click": "nav button:last-child"
+    },
+    {
+      "shot": "empty"
+    },
+    {
+      "click": "#quiz section:nth-child(1) button:nth-of-type(2)"
+    },
+    {
+      "click": "#quiz section:nth-child(2) button:nth-of-type(1)"
+    },
+    {
+      "click": "#quiz section:nth-child(3) button:nth-of-type(1)"
+    },
+    {
+      "click": "#quiz section:nth-child(4) button:nth-of-type(2)"
+    },
+    {
+      "click": "#quiz section:nth-child(5) button:nth-of-type(1)"
+    },
+    {
+      "click": "#quiz section:nth-child(6) button:nth-of-type(2)"
+    },
+    {
+      "shot": "full"
+    },
+    {
+      "click": "#quiz section:first-child button:first-of-type"
+    },
+    {
+      "shot": "changed"
+    },
+    {
+      "click": "#retry"
+    },
+    {
+      "shot": "retry"
+    }
+  ],
+  "checks": [
+    {
+      "id": "normal-pins",
+      "group": "sync",
+      "level": "P2",
+      "label": "pins",
+      "read": "normal.pins",
+      "expect": 2
+    },
+    {
+      "id": "zoom-pins",
+      "group": "sync",
+      "level": "P2",
+      "label": "pins",
+      "read": "zoom.pins",
+      "expect": 2
+    },
+    {
+      "id": "empty-items",
+      "group": "control",
+      "level": "P2",
+      "label": "items",
+      "read": "empty.items",
+      "expect": 6
+    },
+    {
+      "id": "empty-den",
+      "group": "sync",
+      "level": "P2",
+      "label": "den",
+      "read": "empty.den",
+      "expect": 6
+    },
+    {
+      "id": "empty-answered",
+      "group": "control",
+      "level": "P2",
+      "label": "answered",
+      "read": "empty.answered",
+      "expect": 0
+    },
+    {
+      "id": "full-den",
+      "group": "sync",
+      "level": "P2",
+      "label": "den",
+      "read": "full.den",
+      "expect": 6
+    },
+    {
+      "id": "full-answered",
+      "group": "control",
+      "level": "P2",
+      "label": "answered",
+      "read": "full.answered",
+      "expect": 6
+    },
+    {
+      "id": "full-selected",
+      "group": "control",
+      "level": "P2",
+      "label": "selected",
+      "read": "full.selected",
+      "expect": 6
+    },
+    {
+      "id": "full-right",
+      "group": "control",
+      "level": "P2",
+      "label": "right",
+      "read": "full.right",
+      "expect": 6
+    },
+    {
+      "id": "changed-answered",
+      "group": "control",
+      "level": "P2",
+      "label": "answered",
+      "read": "changed.answered",
+      "expect": 6
+    },
+    {
+      "id": "changed-right",
+      "group": "control",
+      "level": "P2",
+      "label": "right",
+      "read": "changed.right",
+      "expect": 5
+    },
+    {
+      "id": "changed-selected",
+      "group": "control",
+      "level": "P2",
+      "label": "selected",
+      "read": "changed.selected",
+      "expect": 6
+    },
+    {
+      "id": "retry-den",
+      "group": "sync",
+      "level": "P2",
+      "label": "den",
+      "read": "retry.den",
+      "expect": 6
+    },
+    {
+      "id": "retry-answered",
+      "group": "control",
+      "level": "P2",
+      "label": "answered",
+      "read": "retry.answered",
+      "expect": 0
+    },
+    {
+      "id": "retry-right",
+      "group": "control",
+      "level": "P2",
+      "label": "right",
+      "read": "retry.right",
+      "expect": 0
+    },
+    {
+      "id": "retry-selected",
+      "group": "control",
+      "level": "P2",
+      "label": "selected",
+      "read": "retry.selected",
+      "expect": 0
+    }
+  ],
+  "scope": "#lab",
+  "probe": "()=>{const q=s=>document.querySelectorAll(s).length,[answered,den,right]=document.querySelector('#score').textContent.match(/[0-9]+/g).map(Number);return {pins:q('#scene .pointer'),items:q('#quiz section'),selected:q('#quiz button[aria-pressed=true]'),answered,den,right}}"
+}
