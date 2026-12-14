@@ -16,10 +16,10 @@ function board(label,body,h=480,view=''){
 
  ${box(0,0,800,h,0,'#eef4e9')}${box(0,0,800,h,0,'url(#grid)')}${body}</svg>`
 }
-function compass(x,y,r,angle,turn=0,key='main'){
+function compass(x,y,r,angle,turn=0,key='main',labelX=0){
  return group(x,y,`<g transform="scale(${r/100})">${circle(99,'url(#brass)',ink,2)}${circle(93,ink)}${circle(86,'#fffcf0')}
  <g transform="rotate(${turn})">${repeat(48,i=>pathD('M0 -83V'+(i%3?-79:-74),ink,i%3?1:2,'transform="rotate('+i*7.5+')"'))}
- ${txt(0,-55,'N',red,19)}${txt(0,69,'S',ink,19)}${txt(62,6,'E',ink,18)}${txt(-62,6,'W',ink,18)}</g>
+ ${txt(labelX,-55,'N',red,19)}${txt(labelX,69,'S',ink,19)}${txt(62,6,'E',ink,18)}${txt(-62,6,'W',ink,18)}</g>
  ${circle(48,'none','#ccceb8')}${pathD('M-48 0H48 M0 -48V48','#ccceb8',1)}
  <g class="pointer" data-key="${key}" data-angle="${angle}" transform="rotate(${angle})">
  <path fill="${red}" d="M0 -54L11 0H-11Z"/><path fill="#ff8352" d="M0 -54V0H-11Z"/>
@@ -41,12 +41,13 @@ function wireScene(s){
  const sign=s.on*s.dir*(s.below?-1:1)
  const angle=Math.atan(sign*90/s.gap)*180/Math.PI
  const wire=pathD('M365 22V414','#873a2299',8)+pathD('M363 22V414','#f2945677',3)
- const dial=compass(365,218,146,angle)
+ const dial=compass(365,218,146,angle,0,'main',16)
  let cross=group(660,218,circle(95,'#d5e7de',teal,2)+txt(0,-116,'從北往南看',ink,19)+txt(0,121,'左東　右西',ink,17))
- const y=218+(s.below?1:-1)*(s.gap*.36)
+ // Schematic spacing leaves room for the wire radius and dial thickness.
+ const y=218+(s.below?1:-1)*(15+s.gap*.25)
  cross+=group(660,y,circle(13,'#e79654',ink,2)+(s.on?txt(0,8,s.dir===1?'×':'•',ink,23):''))
  cross+=box(623,212,74,12,6,ink)
- if(s.field&&s.on)cross+=group(660,y,[21,35,49].map(r=>circle(r,'none',teal,1.7)+arrow(0,-r,s.dir===1?0:180,teal,.66)).join(''))
+ if(s.field&&s.on)cross+=group(660,y,[21,35,49].map(r=>circle(r,'none',teal,1.7)+arrow(r,0,90*s.dir,teal,.66)).join(''))
  return board('導線與指北針的俯視圖及端視圖',txt(97,58,'俯視圖')+txt(97,100,'↑ 磁北',teal)+txt(97,210,s.below?'導線在下':'導線在上')+txt(97,254,s.on?(s.dir===1?'電流向南':'電流向北'):'斷電',red)+
  (s.below?wire+dial:dial+wire)+(s.on?arrow(365,45,90*s.dir,red,1.5):'')+cross+txt(660,385,'深色橫條為針盤',ink,17)+txt(660,412,'⊗ 入紙面　⊙ 出紙面',ink,17),440)
 }
