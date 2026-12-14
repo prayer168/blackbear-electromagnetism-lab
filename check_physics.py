@@ -11,7 +11,7 @@ url=sys.argv[1] if len(sys.argv)>1 else (source/plan['entry']).as_uri()
 with sync_playwright() as api:
  browser=api.chromium.launch(channel='chrome')
  page=browser.new_page(viewport={'width':1366,'height':900})
- page.goto(url)
+ page.goto(url,wait_until='domcontentloaded')
  page.click('#enter')
  page.click('[data-exp="7"]')
  cases=0
@@ -39,7 +39,8 @@ with sync_playwright() as api:
   assert actual['poles']==(('SN' if direction==1 else 'NS') if power else ''),(obj,actual)
   assert len(actual['needle'])==2 and all(abs(angle-phi)<1e-5 for angle in actual['needle']),(obj,actual)
   assert actual['clipped']==actual['count'] and 0<=actual['count']<=18
-  if not power or material!=3:assert actual['count']==0
+  expected=min(18,int((axial+1e-9)/2)) if axial>=4 else 0
+  assert actual['count']==expected,(obj,actual,expected)
   cases+=1
  print('Circuit and SVG states:',cases)
  # Inspect animated SVG matrices at controlled instants. No changes to the exported simulation.
@@ -58,11 +59,28 @@ with sync_playwright() as api:
  assert abs(x[0][0])<.01 and x[1][0]>0 and x[2][0]>0 and abs(x[-1][0]-degrees(atan(6)))<.001,x
  page.click('[data-exp="6"]');page.click('#power')
  y=trace('#scene .paperclip')
- assert all(a[2]>b[2] for a,b in zip(y,y[1:])),y
+ assert y[0][2]>y[1][2]>y[2][2] and isclose(y[2][2],y[3][2],abs_tol=.01),y  # attached during tray withdrawal
  page.click('#power')
  z=trace('#scene .paperclip')
  assert all(a[2]<b[2] for a,b in zip(z,z[1:])),z
  print('Needle degrees, lift and drop y positions:',[[round(u[k],2) for u in v] for v,k in [(x,0),(y,2),(z,2)]])
+ # Interrupt an ongoing pickup, then repeatedly reset power.
+ delta=page.evaluate('''()=>{
+  const hit=()=>document.querySelector('#power').click()
+  const pin=()=>document.querySelector('#scene .paperclip')
+  const y=()=>pin().getCTM().f
+  hit()
+  for(const a of document.querySelector('#scene').getAnimations({subtree:true})){a.pause();a.currentTime=250}
+  const start=y()
+  hit()
+  const jump=Math.abs(y()-start)
+  for(let i=0;i<20;i++)hit()
+  return jump
+ }''')
+ assert delta<.1,delta
+ page.wait_for_timeout(950)
+ assert page.evaluate("!state.on && [...document.querySelectorAll('#scene .paperclip')].every(n=>n.getAnimations().length===0&&n.transform.baseVal[0].matrix.f>260)")
+ print('Interrupted lift displacement:',delta)
  page.click('nav button:first-child');page.click('#floatMag')
  t=trace('#floatBar')
  assert abs(t[-1][0]-90)<.01

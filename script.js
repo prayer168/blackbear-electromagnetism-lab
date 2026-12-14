@@ -53,19 +53,43 @@ $('reset').onclick=()=>{if(confirm('清除本次實測、作答與操作紀錄�
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 function paint(id,svg,insert=false,wind=false){
  const el=$(id),old={}
- el.querySelectorAll('[data-key],[data-clip]').forEach(node=>old[node.dataset.key??node.dataset.clip]=node.getAttribute('transform'))
+ const moving='[data-key],[data-clip]'
+ const key=n=>n.dataset.key??n.dataset.clip
+ const previous=el.querySelector('.paperclip')
+ const tray=el.querySelector('.tray')
+ const height=tray?new DOMMatrix(getComputedStyle(tray).transform).f:0
+ const lift=previous&&previous.transform.baseVal[0].matrix.f>260
+ el.querySelectorAll(moving).forEach(n=>old[key(n)]=new DOMMatrix(getComputedStyle(n).transform))
  el.innerHTML=svg
- if(reduced())return
- el.querySelectorAll('[data-key],[data-clip]').forEach(node=>{
- const from=old[node.dataset.key??node.dataset.clip],to=node.getAttribute('transform')
- if(!from||from===to)return
- const rot=node.dataset.key
- const css=t=>rot?t.replace(')','deg)'):t.replace(' ','px,').replace(')','px)')
- node.animate([{transform:css(from)},{transform:css(to)}],{duration:rot?800:440,easing:rot?'cubic-bezier(.25,1.5,.45,1)':'cubic-bezier(.42,0,.95,.65)'})
+ if(reduced()){el.querySelectorAll('.sand').forEach(n=>n.remove());return}
+ const pickup=lift&&el.querySelector('.paperclip')?.transform.baseVal[0].matrix.f<261
+ const translate=y=>'translateY('+y+'px)'
+ if(pickup)el.querySelector('.tray')?.animate([height,-80,0].map((y,i)=>({transform:translate(y),offset:[0,.62,1][i]})),{duration:780})
+ else if(height)el.querySelector('.tray')?.animate([{transform:translate(height)},{transform:translate(0)}],{duration:390,easing:'cubic-bezier(.33,0,.67,.34)'})
+ el.querySelectorAll(moving).forEach(node=>{
+ const from=old[key(node)],to=node.transform.baseVal[0].matrix
+ if(!from)return
+ if(node.dataset.key){
+  if(Math.abs(from.b-to.b)>.000001)node.animate([{transform:from.toString()},{transform:'rotate('+node.dataset.angle+'deg)'}],{duration:800,easing:'cubic-bezier(.25,1.35,.45,1)'})
+  return
+ }
+ const i=Number(node.dataset.clip),row=Math.floor(i/6),y=to.f
+ const frame=(v,offset)=>({transform:'translate('+to.e+'px,'+v+'px)',offset})
+ if(pickup&&from.f>260){
+  const contact=197+25*row
+  node.animate([frame(from.f,0),frame(contact,.62),frame(y,1)],{duration:780})
+ }else if(Math.abs(from.f-y)>.01){
+  const drop=y>from.f
+  node.animate([frame(from.f,0),frame(y,1)],{duration:drop?390:460,easing:drop?'cubic-bezier(.33,0,.67,.34)':'ease-out'})
+ }
  })
- if(wind===false)el.querySelectorAll('.sand').forEach(n=>n.animate([{opacity:1},{opacity:1,offset:.65},{opacity:0}],{duration:1000,fill:'forwards'}))
- if(insert)el.querySelector('.rod')?.animate([{transform:'translateX(650px)'},{transform:'none'}],{duration:650,easing:'ease-out'})
- if(wind)el.querySelectorAll('.turn,.rear').forEach((p,i,arr)=>p.animate([{opacity:0},{opacity:1}],{duration:50,delay:(i%(arr.length/2))*1400/arr.length,fill:'backwards'}))
+ el.querySelectorAll('.sand').forEach(n=>n.animate([0,-8,8,-8,8,0].map(v=>({transform:translate(v),composite:'add'})),{duration:950}).onfinish=()=>n.remove())
+ if(insert)el.querySelector('.rod')?.animate([{transform:'translateX(640px)'},{transform:'none'}],{duration:650,easing:'ease-out'})
+ if(wind){
+  const turns=el.querySelectorAll('.turn'),backs=el.querySelectorAll('.rear'),dt=1300/(2*turns.length)
+  turns.forEach((t,i)=>[t,backs[i]].forEach((p,j)=>p.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:dt,delay:(2*i+j)*dt,fill:'backwards'})))
+  el.querySelectorAll('.exitWire').forEach(p=>p.animate([{opacity:0},{opacity:1}],{delay:1300,duration:80,fill:'backwards'}))
+ }
 }
 function choices(label,k,vs,v,lock=false){
  return '<fieldset><legend>'+label+'</legend>'+vs.map(([x,t])=>'<button data-k="'+k+'" data-v="'+x+'" aria-pressed="'+(v===x)+'" '+(lock?'disabled':'')+'>'+t+'</button>').join('')+'</fieldset>'
@@ -122,6 +146,7 @@ function experiments(){
  $('experiments').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.exp)}
 }
 function start(exp,scroll=true){
+ $('scene').replaceChildren()
  state=initial(exp);message=''
  all('[data-exp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.exp===exp))
  const t=topics[exp-1]
@@ -161,15 +186,16 @@ function render(change=''){
  if(e===6||e===7)ui+=pick('線圈圈數','n',numbered)
  if(e===5||e===7)ui+=pick('電池組合','pack',indexed(packs))
  note=s.on?(e===4?(s.reveal?'甲為 '+(s.dir>0?'S':'N')+' 極，乙為 '+(s.dir>0?'N':'S')+' 極。':'哪一支磁針的紅端朝向鐵芯？'):'示例吸起 '+m.count+' 枚。'+(s.core===3?'電流反向時仍可吸鐵。':'線圈仍產生磁場，本例不足以吸起迴紋針。')):ready?'開關未閉合，沒有線圈電流。本模型略去殘磁。':'按步驟組裝，也可以試著提早通電。'
- if(e>=5)legend+=' 30 圈接 1 顆電池時，電流相對值設為 1。'
+
  if(s.on&&s.guess>=0&&e===3)note+=' 你原先選了'+t[3+s.guess]+'，換另外兩根試試看。'
  if(s.on&&e===5)note+=' 並聯不會讓電壓加倍，內阻也會影響電流。'
  if(s.baseline){
  const diff=fields.filter(k=>s[k]!==s.baseline[k])
  note+=' 基準為'+config(s.baseline)+'，吸起 '+model(s.baseline).count+' 枚。'+(diff.length>1?'同時改了多個條件，無法分辨影響。':diff.length?'只改一項，可以比較。':'設定相同。')
  }
- legend=s.zoom?'局部放大　切回全圖可看電源和指北針。':'俯視圖，磁北朝上。紅色針尖為 N 極。'+(s.field&&s.on&&!(e===4&&!s.reveal)?'綠線為線圈磁場示意，外部由 N 至 S。':'')+(s.on&&!(e===4&&!s.reveal)?'黃箭頭是近側漆包線電流。':'')
- if(e!==4&&ready)legend+=' 右下方備用 18 枚，移動表示計數分組。吸起數為教學示例。'
+ legend=s.zoom?'局部放大　切回全圖可看電源和指北針。':'俯視圖，磁北朝上。紅色針尖為 N 極。'+(s.field&&s.on&&!(e===4&&!s.reveal)?'綠線表示磁場，內部由 S 至 N，外部由 N 至 S。':'')+(s.on&&!(e===4&&!s.reveal)?'黃箭頭表示電流，線圈上的箭頭標出近側方向。':'')
+ if(e>=5)legend+=' 30 圈接 1 顆電池時，電流相對值設為 1。'
+ if(e!==4&&ready&&!s.zoom)legend+=' 托盤共備 18 枚，接觸後分組示意吸起數，非實際運動軌跡。'
  paint('scene',coilScene(s),change==='core'||change==='insert',change==='n'||change==='wind')
  }
  if([1,4,7].includes(e))ui+=pick('接線方向','dir',[[1,'正接'],[-1,'反接']])
@@ -184,7 +210,7 @@ function render(change=''){
  $('meter').innerHTML=e>=5?'<div><b>電流相對值　'+m.current.toFixed(2)+'</b><meter aria-label="電流相對值" max="1.67" value="'+m.current+'"></meter></div><div><b>示例吸附　'+m.count+' / 18 枚</b><meter aria-label="模擬吸附枚數" max="18" value="'+m.count+'"></meter></div>':''
  $('legend').textContent=legend
  $('feedback').textContent=message||note
- $('compare').innerHTML=s.compare?'<strong>相同電源下的比較　／　示例</strong><div class="tri">'+counts.map(n=>{const obj={...s,n};return '<div><svg viewBox="165 100 470 115">'+rod(3)+winding(n,true)+'</svg><b>'+n+' 圈</b><br>'+model(obj).count+' 枚</div>'}).join('')+'</div>':''
+ $('compare').innerHTML=s.compare?'<strong>相同電源下的比較　／　示例</strong><div class="tri">'+counts.map(n=>{const obj={...s,n};return '<div><svg viewBox="155 100 490 115">'+winding(n,false)+rod(3)+tube()+winding(n,true)+'</svg><b>'+n+' 圈</b><br>'+model(obj).count+' 枚</div>'}).join('')+'</div>':''
 }
 $('console').onclick=ev=>{
  const b=ev.target.closest('button');if(!b||b.disabled)return
